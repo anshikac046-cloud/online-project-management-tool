@@ -1,10 +1,14 @@
 package service;
 
+import model.Task;
+
 public interface TaskOperations {
 
-    void createTask();
+    boolean createTask(Task task);
 
-    void updateTaskStatus();
+    boolean updateTask(Task task);
 
-    void deleteTask();
+    boolean updateTaskStatus(int taskId, String status);
+
+    boolean deleteTask(int taskId);
 }

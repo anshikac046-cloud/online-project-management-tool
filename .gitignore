@@ -2,3 +2,5 @@ target/
 .env
 .idea/
 *.class
+online-project-management-tool/
+*.zip

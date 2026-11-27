@@ -1,3 +1,4 @@
+
 package gui;
 
 import dao.UserDAO;
@@ -110,8 +111,13 @@ public class LoginFrame extends JFrame {
     private void login() {
 
         String email = emailField.getText().trim();
-        String password = new String(passwordField.getPassword());
+String password = new String(passwordField.getPassword());
 
+UserDAO userDAO = new UserDAO();
+System.out.println("Email entered: [" + email + "]");
+User user = userDAO.getUserByEmail(email);
+
+System.out.println("User Found: " + (user != null));
         if (email.isEmpty() || password.isEmpty()) {
             JOptionPane.showMessageDialog(
                     this,
@@ -123,12 +129,9 @@ public class LoginFrame extends JFrame {
         }
 
         try {
-            UserDAO userDAO = new UserDAO();
-            User user = userDAO.getUserByEmail(email);
-
+            // Verify password and migrate old plain-text passwords
             if (user == null ||
-                    user.getPassword() == null ||
-                    !password.equals(user.getPassword().trim())) {
+                    !userDAO.verifyAndMigratePassword(user, password)) {
 
                 JOptionPane.showMessageDialog(
                         this,
@@ -151,7 +154,7 @@ public class LoginFrame extends JFrame {
                 return;
             }
 
-            // Open the dashboard according to the user's role
+            // Open dashboard according to user's role
             switch (role.trim().toUpperCase()) {
 
                 case "ADMIN":
@@ -202,7 +205,7 @@ public class LoginFrame extends JFrame {
         ));
     }
 
-    private void styleButton(JButton button) {
+        private void styleButton(JButton button) {
 
         button.setFont(new Font("SansSerif", Font.BOLD, 15));
         button.setPreferredSize(new Dimension(150, 44));
